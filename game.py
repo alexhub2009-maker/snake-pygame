@@ -97,7 +97,7 @@ class DB:
         )
         self.conn.commit()                          # Änderungen in Datei schreiben
 
-
+        return self.conn.execute()
 # ──────────────────────────────────────────────
 # SNAKE
 # ──────────────────────────────────────────────
@@ -342,7 +342,7 @@ class LoginScreen:
             self._c(self.msg, self.f_hint, T_GREEN if self.msg_ok else T_RED, cx, tog_y+24)
             # Grün bei Erfolg (msg_ok=True), Rot bei Fehler
 
-        self._c('TAB = Feld wechseln  ·  ENTER = Bestätigen', self.f_hint, (45,52,70), cx, HEIGHT-14)
+        self._c('TAB = Feld wechseln  ·  ENTER = Bestätigen', self.f_hint, (200,52,70), cx, HEIGHT-14)
         # Tastatur-Hinweis ganz unten im Fenster
 
     def _field(self, label, value, cx, cy, active, name):
