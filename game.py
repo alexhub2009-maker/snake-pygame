@@ -39,19 +39,23 @@ BOX_BG    = (22,  27,  42)   # Hintergrund von Overlay-Boxen
 
 class DB:
     """Speichert Benutzer und Highscores in einer lokalen SQLite-Datei."""
+class DB:
+    """Speichert Benutzer und Highscores in einer lokalen SQLite-Datei."""
 
-    def __init__(self, path="snake.db"):
-        self.conn = sqlite3.connect(path)   # Datenbankdatei öffnen (wird erstellt falls nicht vorhanden)
+    def __init__(self, path=None):
+        if path is None:
+            path = os.path.join(os.path.dirname(__file__), "snake.db")
+        self.conn = sqlite3.connect(path)
         self.conn.execute("""
             CREATE TABLE IF NOT EXISTS users (
-                id        INTEGER PRIMARY KEY AUTOINCREMENT,  -- eindeutige ID, automatisch hochzählen
-                username  TEXT UNIQUE NOT NULL,               -- Benutzername, darf nicht doppelt vorkommen
-                salt      TEXT NOT NULL,                      -- zufälliger Salt für das Passwort-Hashing
-                password  TEXT NOT NULL,                      -- gehashtes Passwort (kein Klartext!)
-                highscore INTEGER DEFAULT 0                   -- Highscore, startet bei 0
+                id        INTEGER PRIMARY KEY AUTOINCREMENT,
+                username  TEXT UNIQUE NOT NULL,
+                salt      TEXT NOT NULL,
+                password  TEXT NOT NULL,
+                highscore INTEGER DEFAULT 0
             )
-        """)                                # SQL-Befehl: Tabelle anlegen falls noch nicht vorhanden
-        self.conn.commit()                  # Änderungen in die Datei schreiben
+        """)
+        self.conn.commit()
 
     def _hash(self, password, salt):
         return hashlib.sha256((salt + password).encode()).hexdigest()
@@ -97,7 +101,6 @@ class DB:
         )
         self.conn.commit()                          # Änderungen in Datei schreiben
 
-        return self.conn.execute()
 # ──────────────────────────────────────────────
 # SNAKE
 # ──────────────────────────────────────────────
